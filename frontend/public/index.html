@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task Manager</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 650px;
+      padding: 30px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4a4a4a;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      outline: none;
+    }
+
+    button {
+      background: #667eea;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #5563c1;
+    }
+
+    .progress-container {
+      position: relative;
+      background: #eee;
+      border-radius: 8px;
+      height: 20px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    #progress-bar {
+      background: linear-gradient(90deg, #2ecc71, #27ae60);
+      height: 100%;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    #progress-text {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8em;
+      color: #333;
+      line-height: 20px;
+      font-weight: bold;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-bar button {
+      background: #f1f1f1;
+      color: #333;
+      border: 1px solid #ccc;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-bar button.active {
+      background: #667eea;
+      color: #fff;
+      border-color: #667eea;
+    }
+
+    ul { list-style: none; }
+
+    li {
+      background: #f9f9f9;
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s;
+    }
+
+    li:hover { transform: scale(1.02); }
+
+    .task-info { flex: 1; }
+
+    .task-title { font-weight: bold; color: #333; }
+
+    .task-status { font-size: 0.85em; color: #888; }
+
+    .actions button {
+      margin-left: 8px;
+      padding: 6px 10px;
+      font-size: 0.85em;
+      border-radius: 4px;
+    }
+
+    .delete { background: #e74c3c; }
+    .delete:hover { background: #c0392b; }
+
+    .done { background: #2ecc71; }
+    .done:hover { background: #27ae60; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✨ Task Manager ✨</h1>
+
+    <form id="create-form">
+      <input id="title" placeholder="Task title" required />
+      <input id="description" placeholder="Description" />
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+      <span id="progress-text">0 / 0 tasks done</span>
+    </div>
+
+    <div class="filter-bar">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="pending">Pending</button>
+      <button data-filter="done">Done</button>
+    </div>
+
+    <ul id="tasks"></ul>
+  </div>
+
+  <!-- Config injected by server -->
+  <script src="/config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
